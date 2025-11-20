@@ -1,0 +1,115 @@
+﻿@model DemoDBFirst.Models.Product
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+<h2>Edit</h2>
+@using (Html.BeginForm("Edit", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    @* --- BẮT ĐẦU PHẦN SỬA LỖI QUAN TRỌNG --- *@
+
+    @* 1. BẮT BUỘC: Thêm dòng này để Controller biết đang sửa ProductID nào *@
+    @Html.HiddenFor(model => model.ProductID)
+
+    @* 2. BẮT BUỘC: Thêm dòng này để giữ lại ảnh cũ nếu không upload ảnh mới *@
+    @Html.HiddenFor(model => model.ImagePro)
+
+    @* --- KẾT THÚC PHẦN SỬA LỖI --- *@
+
+
+    <table class="table">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.NamePro)</th>
+            <td>@Html.EditorFor(m => m.NamePro, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.NamePro, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.DecriptionPro)</th>
+            <td>@Html.EditorFor(m => m.DecriptionPro, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.DecriptionPro, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Price)</th>
+            <td>@Html.EditorFor(m => m.Price, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.IDCate)</th>
+
+
+            <td colspan="2">
+                @Html.DropDownList("IDCate", (SelectList)ViewBag.listcate, "Chon Danh Muc", new { @class = "form-control" })
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.IDCate, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+
+
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.ImagePro, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.ImagePro)</th>
+
+
+            <td>
+                @* 3. SỬA LỖI HIỂN THỊ: Hiển thị ảnh hiện tại của sản phẩm *@
+                @{
+                    string imagePath = string.IsNullOrEmpty(Model.ImagePro) ? "~/img/unnamed.jpg" : Model.ImagePro;
+                }
+                <img src="@Url.Content(imagePath)" width="150" height="150" id="previewImg" />
+
+                <input type="file" name="ImageUpload" id="ImageUpload" />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.ImagePro, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        @* hut thoat ra*@
+        <tr>
+            <td colspan="2">
+                <input type="submit" name="Save" value="Lưu thay đổi" class="btn btn-danger" />
+            </td>
+        </tr>
+    </table>
+
+}
+
+@* Phần script này của bạn rất TỐT và đã ĐÚNG, hãy giữ nguyên nó! *@
+@section Scripts{
+    <script>
+
+        document.getElementById('ImageUpload').addEventListener('change', function (event) {
+            let file = event.target.files[0];
+            if (file) {
+                let reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        })
+    </script>
+}

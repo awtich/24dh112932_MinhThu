@@ -1,0 +1,40 @@
+﻿@model  IEnumerable<DemoDBFirst.Models.Category>
+
+@{
+    ViewBag.Title = "danhSachDanhMuc2";
+    //Layout = null;
+}
+<style>
+    .box {
+       width:550px;
+       height:200px;
+       background-color:aqua;
+       margin:10px;
+      border-radius:5px 10px;
+      text-align:center;
+    }
+    .list-cate{
+        display:flex;
+        flex-direction:row;
+    }
+</style>
+
+<h2> Danh sach danh muc</h2>
+@Html.ActionLink("Them moi","Them",null, new {@class="btn btn-success"})
+<div class="list-cate">
+    @foreach (var cate in Model)
+    {
+        <div class="box">
+            @Html.DisplayName(cate.IDCate)
+            <br />
+            @Html.DisplayName(cate.NameCate)
+            <Br />
+            <div style="padding-top:5px">
+                @Html.ActionLink("Sua", "Sua", new { id = cate.IDCate.TrimEnd() }, new { @class = "btn btn-success" })
+                @Html.ActionLink("Xoa", "Xoa", new { id = cate.IDCate.TrimEnd() }, new { @class = "btn btn-danger" })
+                @Html.ActionLink("Chi Tiet", "ChiTiet", new { id = cate.IDCate.TrimEnd() }, new { @class = "btn btn-dark" })
+            </div>
+        </div>
+
+    }
+</div>

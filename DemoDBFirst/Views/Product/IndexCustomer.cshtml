@@ -1,0 +1,46 @@
+﻿@model IEnumerable<DemoDBFirst.Models.Product>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>danh phap san pham</h2>
+@using (Html.BeginForm("Index", "Product", FormMethod.Get))
+{
+    <input type="number" name="_min" value="0" step="1000" min="0" />
+    <input type="number" name="_max" value="10000" step="1000" min="0" />
+    <input type="submit" value="Filter" />
+}
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(m => m.ProductID)</th>
+        <th>@Html.DisplayNameFor(m => m.NamePro)</th>
+        <th>@Html.DisplayNameFor(m => m.DecriptionPro)</th>
+        <th>@Html.DisplayNameFor(m => m.Price)</th>
+        <th>@Html.DisplayNameFor(m => m.IDCate)</th>
+        <th>@Html.DisplayNameFor(m => m.ImagePro)</th>
+        <td></td>
+
+    </tr>
+    @foreach (var pro in Model)
+    {
+        <tr>
+            <th>@Html.DisplayFor(m => pro.ProductID)</th>
+            <th>@Html.DisplayFor(m => pro.NamePro)</th>
+            <th>@Html.DisplayFor(m => pro.DecriptionPro)</th>
+            <th>@Html.DisplayFor(m => pro.Price)</th>
+            <th>@Html.DisplayFor(m => pro.IDCate)</th>
+
+            <td>
+                <img src="@Url.Content(pro.ImagePro)" width="100" height="100" />
+            </td>
+            <td>
+                @Html.ActionLink("Muaa", "Add","Cart", new { id = pro.ProductID }, new { @class = "btn btn-success" })
+
+               
+            </td>
+        </tr>
+
+    }
+</table>
+

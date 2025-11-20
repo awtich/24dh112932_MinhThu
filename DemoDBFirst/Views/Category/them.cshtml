@@ -1,0 +1,40 @@
+﻿@model DemoDBFirst.Models.Category
+
+@{
+    ViewBag.Title = "them";
+   
+
+}
+
+<h2>Form them moi danh muc</h2>
+@using (Html.BeginForm("Them", "Category", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <table>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(m => m.IDCate)
+            </th>
+            <td>
+                @Html.TextBoxFor(m => m.IDCate)
+
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(m => m.NameCate)
+            </th>
+            <td>
+                @Html.TextBoxFor(m => m.NameCate)
+
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" name="name" value="Luu" />
+            </td>
+        </tr>
+    </table>
+}
+@Html.ActionLink("Back to List", "danhSachDanhMuc2",null, new {@class="btn btn-success"})
+

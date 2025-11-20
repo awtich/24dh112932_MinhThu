@@ -1,0 +1,37 @@
+﻿@model  IEnumerable<DemoDBFirst.Models.Category>
+
+@{
+    ViewBag.Title = "danhSachDanhMuc";
+    Layout = null;
+}
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<h2>danh Sach Danh Muc</h2>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(m => m.IDCate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(m => m.NameCate)
+        </th>
+        <th>
+            Chức năng
+        </th>
+        @foreach (var cate in Model)
+        {
+                <tr>
+                    <td>
+                        @Html.DisplayName(cate.IDCate)
+                    </td>
+                    <td>
+                        @Html.DisplayName(cate.NameCate )
+                    </td>
+                    <td>
+                        @Html.ActionLink("Sửa", "Sua", new { id = cate.IDCate.TrimEnd() }, new {@class="btn btn-warning"})
+                        @Html.ActionLink("Xóa", "Xoa", new { id = cate.IDCate.TrimEnd() }, new { @class = "btn btn-danger" })
+                        @Html.ActionLink(" Xem Chi Tiết","ChiTiet",new { id = cate.IDCate.TrimEnd() }, new { @class = "btn btn-dark" })
+                    </td>
+                </tr>
+        }
+</table>

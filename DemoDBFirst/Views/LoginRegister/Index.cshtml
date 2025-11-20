@@ -1,0 +1,66 @@
+﻿@model DemoDBFirst.Models.AdminUser
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Form login</h2>
+@using (Html.BeginForm("Login", "LoginRegister", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(m => m.ID)</th>
+        <td>
+            @Html.EditorFor(m => m.ID, new { @class = "form-control" })
+            @if (ViewBag.ErrLoginID != null)
+            {
+                <span class="text-danger">@ViewBag.ErrLoginID</span>
+
+            }
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            @Html.ValidationMessageFor(m => m.ID, "", new { @class = "text-danger" })
+        </td>
+    </tr>
+    <tr>
+        <th>@Html.DisplayNameFor(m => m.NameUser)</th>
+        <td>@Html.EditorFor(m => m.NameUser, new { @class = "form-control" })</td>
+    </tr>
+    <tr>
+        <th>@Html.DisplayNameFor(m => m.RoleUser)</th>
+        <td>@Html.EditorFor(m => m.RoleUser, new { @class = "form-control" })</td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            @Html.ValidationMessageFor(m => m.RoleUser, "", new { @class = "text-danger" })
+        </td>
+    </tr>
+
+    <tr>
+        <th>@Html.DisplayNameFor(m => m.PasswordUser)</th>
+        <td>@Html.PasswordFor(m => m.PasswordUser, new { @class = "form-control" })</td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            @Html.ValidationMessageFor(m => m.PasswordUser, "", new { @class = "text-danger" })
+            @if (ViewBag.ErrLoginPass != null)
+            {
+                <span class="text-danger">@ViewBag.ErrLoginPass</span>
+
+            }
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <input type="submit" value="Login"  class="btn btn-primary" />
+        </td>
+        <td>
+            @Html.ActionLink("Register", "Register", null, new { @class = "btn btn-secondary" })   
+        </td>
+    </tr>
+</table>
+}
+

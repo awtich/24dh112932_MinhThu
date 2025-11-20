@@ -1,0 +1,81 @@
+﻿@model DemoDBFirst.Models.AdminUser
+
+@{
+    ViewBag.Title = "Register";
+}
+
+<h2>Form Register</h2>
+@using (Html.BeginForm("Register", "LoginRegister", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+<table class="table">
+    <tr>
+        <td>
+            @Html.LabelFor(m => m.ID)
+        </td>
+        <td>
+            @Html.EditorFor(m => m.ID, new { @class = "form-control" })
+
+        </td>
+        <td>
+            @Html.ValidationMessageFor(m => m.ID, "", new { @class = "text-danger" })
+        </td>
+
+    </tr>
+    <tr>
+        <td>
+            @Html.LabelFor(m => m.NameUser)
+        </td>
+        <td>
+            @Html.EditorFor(m => m.NameUser, new { @class = "form-control" })
+
+        </td>
+        <td>
+            @Html.ValidationMessageFor(m => m.NameUser, "", new { @class = "text-danger" })
+        </td>
+
+    </tr>
+    <tr>
+        <td>
+            @Html.LabelFor(m => m.RoleUser)
+        </td>
+        <td>
+            @Html.EditorFor(m => m.RoleUser, new { @class = "form-control" })
+        </td>
+        <td>
+            @Html.ValidationMessageFor(m => m.RoleUser, "", new { @class = "text-danger" })
+        </td>
+    </tr>
+    <tr>
+        <td>
+            @Html.LabelFor(m => m.PasswordUser)
+        </td>
+        <td>
+            @Html.PasswordFor(m => m.PasswordUser, new { @class = "form-control" })
+        </td>
+        <td>
+            @Html.ValidationMessageFor(m => m.PasswordUser, "", new { @class = "text-danger" })
+        </td>
+    </tr>
+    <tr>
+        <td>
+            @Html.LabelFor(m => m.ConfirmPassword)
+        </td>
+        <td>
+            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+        </td>
+        <td>
+            @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+        </td>
+    </tr>
+    <tr>
+        <td >
+            <input type="submit" value="Register" class="btn btn-primary" />
+        </td>
+        <td>
+            @Html.ActionLink("Login", "Index", "LoginRegister");
+        </td>
+
+</table>
+}
+

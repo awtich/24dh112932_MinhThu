@@ -1,0 +1,96 @@
+﻿@model DemoDBFirst.Models.Product
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2>Create sp</h2>
+@using (Html.BeginForm("Create", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <table class="table">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.NamePro)</th>
+            <td>@Html.EditorFor(m => m.NamePro, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.NamePro, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.DecriptionPro)</th>
+            <td>@Html.EditorFor(m => m.DecriptionPro, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.DecriptionPro, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Price)</th>
+            <td>@Html.EditorFor(m => m.Price, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.IDCate)</th>
+
+
+            <td colspan="2">
+                @Html.DropDownList("IDCate", (SelectList)ViewBag.listcate, "Chon Danh Muc", new { @class = "form-control" })
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.IDCate, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+
+
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.ImagePro, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.ImagePro)</th>
+
+
+            <td>
+                <img src="~/img/unnamed.jpg" width="150" height="150"  id="previewImg"/>
+                <input type="file" name="ImageUpload" id="ImageUpload" />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                @Html.ValidationMessageFor(m => m.ImagePro, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        @* hut thoat ra*@
+        <tr>
+            <td colspan="2">
+                <input type="submit" name="Save" class="btn btn-danger" />
+            </td>
+        </tr>
+    </table>
+
+}
+@section Scripts{
+    <script>
+
+        document.getElementById('ImageUpload').addEventListener('change', function (event) {
+            let file = event.target.files[0];
+            if (file) {
+                let reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        })
+    </script>
+    }

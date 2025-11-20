@@ -1,0 +1,20 @@
+﻿@model DemoDBFirst.Models.Category
+
+@{
+    ViewBag.Title = "ChiTiet";
+}
+
+<h2>ChiTiet</h2>
+@using (Html.BeginForm("ChiTiet", "Category", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-control">
+        @Html.DisplayNameFor(m => m.IDCate)
+        @Html.TextBoxFor(m => m.IDCate, new { htmlAtributes = new { @readonly = "readonly" } })
+    </div>
+    <div class="form-control">
+        @Html.DisplayNameFor(m => m.NameCate)
+        @Html.TextBoxFor(m => m.NameCate, new { @class = "form-control", @readonly = "readonly" })
+    </div>
+})
+@Html.ActionLink("Back to List", "danhSachDanhMuc2", null, new { @class = "btn btn-success" })  

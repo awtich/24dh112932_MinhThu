@@ -1,0 +1,62 @@
+﻿@model List<DemoDBFirst.Models.CartItem>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Gio Hang</h2>
+@Html.ActionLink("Tiep tuc mua hang", "IndexCustomer", "Product",null, new { @class = "btn btn-success" });
+@if (!Model.Any())
+{
+    <p> gio hang trong</p>
+}
+else
+{
+    <table class="table table-bordered" >
+        <tr>
+            <th>Ma san pham</th>
+            <th>Ten san pham</th>
+            <th>so luong</th>
+            <th> Don gia</th>
+            <th> Thanh tien</th>
+            <th></th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.idPro</td>
+                <td>@item.namePro</td>
+                <td>@item.quantity</td>
+                <td>@item.price</td>
+                <td>@item.total</td>
+                <td>
+                    <a href="@Url.Action("Remove", "Cart", new {id=item.idPro})" >Xoa</a>
+                </td>
+
+
+
+            </tr>
+        }
+    </table>
+    // tong tien: @Model.Sum(i=>i.total)
+<h4> total: @ViewBag.Total</h4>
+    // hien thi thong tin dat hang
+<label>chon khach hang</label>
+<form action="@Url.Action("ThanhToan","Cart")" method="post">
+    <select name="IDCus">
+        @foreach (var cus in new DemoDBFirst.Models.QLBH2026Entities().Customers.ToList())
+        {
+            <option value="@cus.IDCus">@cus.NameCus</option>
+
+
+
+        }
+
+    </select>
+    <label>nhap dia chi nhan hang</label>
+    <textarea name="DCNhanHang"></textarea>
+    <br />
+    <input type="submit" value="Dat hang" class="btn btn-primary" />
+</form>
+}
+

@@ -1,0 +1,64 @@
+﻿@model DemoDBFirst.Models.Product
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3 class="text-danger">Bạn có chắc chắn muốn xóa sản phẩm này?</h3>
+<div>
+    <hr />
+
+    @* Dùng dl-horizontal (Bootstrap) để hiển thị chi tiết cho đẹp *@
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.NamePro)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.NamePro)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DecriptionPro)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.DecriptionPro)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Price)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Price)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IDCate)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.IDCate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ImagePro)
+        </dt>
+        <dd>
+            @{
+                string imagePath = string.IsNullOrEmpty(Model.ImagePro) ? "~/img/unnamed.jpg" : Model.ImagePro;
+            }
+            <img src="@Url.Content(imagePath)" width="100" alt="Ảnh sản phẩm" />
+        </dd>
+    </dl>
+
+    @* Form này sẽ POST về action DeleteConfirmed *@
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-danger" /> |
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    }
+</div>
